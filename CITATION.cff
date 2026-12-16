@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use these files, please cite the paper and this replication package."
+type: software
+title: "Replication files for: Contingent Equity Awards in Stock-for-Stock Mergers: Payoff Geometry and Valuation Feedback"
+authors:
+  - family-names: "Charre"
+    given-names: "Mathieu"
+    affiliation: "Independent Researcher, France"
+    orcid: "https://orcid.org/0009-0005-9057-7552"
+version: "1.0.0"
+doi: "10.5281/zenodo.24979092"
+repository-code: "https://github.com/mathchrr/contingent-equity-awards-replication"
+license:
+  - MIT
+  - CC-BY-4.0
+# The manuscript text (paper source, appendix tables, the author's bibliography notes, evidence map, PDF) is not
+# openly licensed: all rights reserved. See LICENSE-DOCS.md.

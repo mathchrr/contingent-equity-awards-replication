@@ -1,0 +1,1086 @@
+% Contingent Equity Awards in Stock-for-Stock Mergers: Payoff Geometry and Valuation Feedback. LaTeX source.
+% Build: build_publication.py in this folder (pdflatex, bibtex, pdflatex x2). Computed numbers come from the
+% generated*/ folders; generated_pub/ holds format-only transforms of those rows and the appendix tables
+% (make_pub_tables.py). Bibliography style: project_m_econ.bst, a renamed and modified copy of econ.bst 3.3.1
+% (LPPL). The declarations are in declarations.tex. If candidate_marks.tex is present, it adds the marks of an
+% internal proof (running head, footer, title-page box and PDF metadata); without it the paper builds without them.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage[letterpaper,top=1.1in,bottom=1.15in,hmargin=1.2in,headheight=14pt,headsep=0.28in,footskip=0.45in]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.22}
+\usepackage{booktabs,tabularx,array,longtable,threeparttable,makecell}
+\usepackage{siunitx}
+\sisetup{group-separator={,},group-minimum-digits=4,group-digits=integer}
+\usepackage[authoryear,round]{natbib}
+\setlength{\bibsep}{4pt plus 1pt}
+\setlength{\bibhang}{1.5em}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=5pt]{caption}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.75em}{}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.6ex plus 1ex minus .3ex}{1.3ex plus .3ex}
+\titlespacing*{\subsection}{0pt}{2.2ex plus .8ex minus .3ex}{1.0ex plus .2ex}
+\titlespacing*{\paragraph}{0pt}{1.4ex plus .5ex minus .2ex}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\footnotesize\itshape Contingent Equity Awards in Stock-for-Stock Mergers}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\definecolor{pmlink}{RGB}{0,45,110}
+\usepackage[colorlinks=true,linkcolor=pmlink,citecolor=pmlink,urlcolor=pmlink,pdfborder={0 0 0},
+  pdftitle={Contingent Equity Awards in Stock-for-Stock Mergers: Payoff Geometry and Valuation Feedback},
+  bookmarksnumbered=true]{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+\Urlmuskip=0mu\relax
+\renewcommand{\bibfont}{\small\raggedright}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{4pt}
+\makeatletter
+\setlength{\@fptop}{0pt}% float pages: floats start at the top, not vertically centred
+\setlength{\@fpsep}{18pt plus 4pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+% let a table of up to 85% of the page sit above text instead of on a half-empty float page
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.4}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{2}
+\setcounter{totalnumber}{3}
+% keep the scheme "https://" of a URL on one line (every URL in this document starts with it)
+\def\UrlLeft#1#2#3#4#5#6#7#8{{#1#2#3#4#5#6#7#8}}
+\makeatother
+\usepackage{needspace}
+% Reference list: never leave the first line of an entry alone at the foot of a page (natbib leaves the
+% club penalty of list items at the LaTeX default).
+\makeatletter\AddToHook{env/thebibliography/begin}{\@clubpenalty\@M}\makeatother
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\input{generated/numbers}
+\input{generated_rc2/numbers_rc2}
+\input{generated_rc3/numbers_rc3}
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input generated/#1.tex }
+\newcommand{\tablerowsR}[1]{\@@input generated_reduced/#1.tex }
+\newcommand{\tablerowsRC}[1]{\@@input generated_rc2/#1.tex }
+\newcommand{\tablerowsP}[1]{\@@input generated_pub/#1.tex }
+\makeatother
+\newcommand{\Nf}{N_T^{f}}
+\newcommand{\CF}{\textsf{[CF]}}
+\newcommand{\UQ}{\textsf{[UQ]}}
+\newcommand{\SItag}{\textsf{[SI]}}% renamed from \SI, which siunitx defines (not used in the body)
+\newcommand{\HS}{\textsf{[HS]}}
+\newcommand{\Lit}{\textsf{[Lit]}}
+\newcommand{\Press}{\textsf{[Press]}}
+\newcommand{\Ded}{\textsf{[D]}}
+% Evidence tags. Default: each tagged claim carries an invisible, linked anchor, and Appendix E lists every claim
+% with its category. \evidenceinlinetrue prints the tags in the text instead, with a legend.
+\newif\ifevidenceinline
+\evidenceinlinefalse
+\newcommand{\ev}[2]{\ifevidenceinline\ #2\fi\phantomsection\label{ev:#1}}
+% Post-cutoff editorial note (end of Appendix C); \postcutoffnotefalse omits it.
+\newif\ifpostcutoffnote
+\postcutoffnotetrue
+\makeatletter
+\g@addto@macro\appendix{%
+  \titleformat{\section}{\normalfont\large\bfseries}{Appendix \thesection.}{0.5em}{}%
+  \counterwithin{table}{section}}
+\makeatother
+% Declarations (owner input) and, for an internal proof only, the candidate marks.
+\newcommand{\pmCandidateLine}{}
+\newcommand{\pmCandidateBox}{}
+\input{declarations}
+\hypersetup{pdfauthor={\pmPDFAuthor}, pdfkeywords={executive compensation; change in control;
+  market-capitalisation awards; stock-for-stock mergers; exchange ratio; market triggers}}
+\InputIfFileExists{candidate_marks.tex}{}{}
+
+\title{Contingent Equity Awards in Stock-for-Stock Mergers:\\ Payoff Geometry and Valuation Feedback}
+\author{\pmAuthor\thanks{\pmAffiliationContact\ This note has not been peer reviewed, and no lawyer or tax adviser has reviewed it.}}
+\date{\pmCandidateLine Information cutoff for facts about the companies and the award: 18 November 2026.\\
+Version 1.0.0 \textperiodcentered\ Manuscript revised 16 December 2026\pmCandidateBox}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\setstretch{1.08}\noindent Tesla's 2025 award to its chief executive has twelve tranches tied to
+market-capitalisation milestones; in a change in control it measures market capitalisation at the greater of
+the last close and the value per share received, and forfeits tranches not reached. This note applies known
+mechanisms to that contract. The main result concerns payment at a fixed exchange ratio, where the value
+received depends on the number of award shares issued, which the price test makes depend on the value. If the
+value is measured after closing, at most one tranche count is consistent with the test; none is,
+exactly on a band of combined values at each \emph{live} threshold (one whose tranche can be earned and is not
+yet met). The band, whose width is the published net value of one tranche, is Sundaresan and Wang's static
+restriction with the trigger reversed. It does not arise if the shares are valued before the count is fixed
+(Section~\ref{sec:conventions}). A secondary application concerns the executive, who held a larger stake in
+SpaceX, a possible counterparty: between thresholds the slope of his wealth in the value received is the
+cross-holding effect of
+\citet[eq.~(2b)]{harfordjenterli2008}, with his award shares counted. The award has no rule for valuing shares
+received; one would fix the valuation date, convention and treatment of the award's own issuance. All results
+are pre-tax, static and conditional, notably on contract readings no lawyer has reviewed. Nothing here predicts
+terms or whether a transaction will occur.
+\end{abstract}
+
+\noindent\textbf{Keywords:} executive compensation; change in control; market-capitalisation awards;
+stock-for-stock mergers; exchange ratio; market triggers.
+
+\noindent\textbf{JEL classification:} G34, J33.
+
+\clearpage
+
+\section{Introduction}\label{sec:intro}
+
+\paragraph{The question.}
+Some recent equity awards vest in tranches when the issuer's market capitalisation reaches
+milestones, and they treat a change in control as a measurement date. Tesla's 2025 award to Elon Musk
+is one: in a change in control its operational conditions fall away, market capitalisation is
+computed from the greater of the last closing price and the value per share received, tranches
+reached vest, and the rest are forfeited \citep[Section~IV]{tesla2025award}.\ev{E01}{\CF} At the information
+cutoff the award holder also held a larger stake in SpaceX, a possible counterparty. Possible combinations of
+Tesla and SpaceX had been analysed publicly since at least July 2026
+\citep{avciseyhun2026a,ton6182026,capefear2026,kepler2026}. This note asks a narrow question: \emph{under stated
+assumptions, how does such an award change the holder's pre-tax payoff from the terms of a
+stock-for-stock combination, and what happens to the price test when the consideration is shares
+at a fixed ratio?}
+
+\paragraph{Two contributions, both applications.}
+Part~(B), on fixed-ratio valuation feedback, is the main one. Part~(A) applies a known cross-holding
+result to this award and adds the live criterion, the step and the interval below a live threshold.
+
+\emph{(A) Live-threshold incentives.} We hold the value per Tesla share received, $P$, as given. Between thresholds the holder's
+marginal payoff is the cross-holding effect of \citet[eq.~(2b)]{harfordjenterli2008}, for which
+\citet{matvosostrovsky2008} give return evidence among institutional holders: his fractional stake
+in the firm whose holders receive the value less his fractional stake in the firm that pays it,
+with his earned award shares counted in the first. We write it as an award term less the gap between
+his SpaceX and Tesla stakes, and show that it is negative for every count of tranches that can be
+earned, on the share counts used (Proposition~\ref{prop:slope}). We define formally
+when a threshold is \emph{live} (Definition~\ref{def:live}), give the step in his wealth at a live
+threshold (Proposition~\ref{prop:step}), and give the interval below the threshold within which the
+step outweighs the slope (Corollary~\ref{cor:interval}). The tranche value net of the offset,
+$s(P_k-o)$, is an input and is not ours: it appears in \citet{avciseyhun2026a}, in a version dated July
+2026, at other prices, and in \citet{ton6182026}, of October 2026, at the first threshold. The step is that value times the share of it the holder does not bear himself; TON618
+already made the corresponding adjustment for forfeiture.
+
+\emph{(B) Fixed-ratio valuation feedback.} Part~(A) takes the value received as given; Part~(B) asks
+how that value depends on the award itself. Under a fixed exchange ratio the value per Tesla share
+depends on the parent's share price. That price depends on how many award shares are issued and
+exchanged, and the count depends, through the price test, on the value per share. If the value
+received is measured as realised post-closing value, at most one tranche count is consistent with
+the price test (Proposition~\ref{prop:unique}). The combined values at which none is consistent
+form one band at each live threshold, of width $s(P_k-o)$ whatever the ratio
+(Proposition~\ref{prop:band}). That width is the published net tranche value: \$\numbandwidth\
+billion at the first threshold, which TON618 reports as ``\$6.1B net of the offset''. The band is
+the static pricing restriction of \citet[Section~I.A]{sundaresanwang2013} with the trigger reversed
+(Lemma~\ref{lem:sw}). The award contains no rule for valuing shares received
+(Section~\ref{sec:setting}), so we make the valuation rule an explicit assumption and show what each
+alternative does (Section~\ref{sec:conventions}). The band's absence is shown for the specified conventions that fix the tested value
+before the count (Proposition~\ref{prop:conv}); a determination by the Administrator by an unstated
+method is outside the model.
+
+\paragraph{What is not claimed.}
+We claim no new theorem about market triggers and no result about dynamics. We do not predict
+whether a combination will occur, on what terms, with which entity as issuer, or whether the award
+would be amended. We draw no legal conclusion: whether a combination would be a change in control
+under the award, whether the offset applies then, and how the consideration would be valued are
+questions for counsel, and Section~\ref{sec:governance} keeps every reading conditional.
+\ifpostcutoffnote After the information cutoff, on 7~December~2026, Tesla reported that the two companies had
+terminated their discussions of a potential business combination, and SpaceX that its special committee had
+decided to end its evaluation of one \citep{tesla8k20261207,spacex8k20261207}. The filings are quoted only in
+the \hyperref[par:postcutoff]{post-cutoff note} at the end of Appendix~\ref{app:disclosure};
+they are outside the information set of 18~November~2026, and the analysis neither uses them nor draws any
+inference from them.
+\fi All values
+are pre-tax and computed on share counts reported for 30~September and 15~October~2026. The
+calculations are reproducible from the files described in Appendix~\ref{app:disclosure}.
+\ifevidenceinline Tags mark contractual fact
+(\CF), deduction (\Ded), hypothetical scenario (\HS), unresolved
+question (\UQ), literature (\Lit) and press report (\Press).\else Appendix~\ref{app:evidence} classifies the
+claims by the kind of evidence they rest on and links each to its place in the text.\fi
+
+\subsection{Prior work, dated}\label{sec:prior}
+Table~\ref{tab:prior} lists the work we know of on this award in a Tesla--SpaceX combination, with
+dates and what we read. ``Read'' means read by the AI drafting assistant at the stated source, in
+the stated version. We draw no finding from an abstract, a
+press summary or a document we did not read.
+
+{\small\setstretch{1.05}
+\begin{longtable}{@{}P{2.85cm}P{2.3cm}P{2.55cm}P{6.4cm}@{}}
+\caption{Prior work on the award in a Tesla--SpaceX combination, and the theory used}\label{tab:prior}\\
+\toprule
+Work & Date & Read & Relation to this note\\
+\midrule\endfirsthead
+\multicolumn{4}{@{}l}{\small\itshape Table~\ref{tab:prior}, continued}\\
+\toprule
+Work & Date & Read & Relation to this note\\
+\midrule\endhead
+\midrule\multicolumn{4}{r@{}}{\footnotesize\itshape Continued on the next page}\\\endfoot
+\bottomrule
+\multicolumn{4}{@{}p{\textwidth}@{}}{\footnotesize\setstretch{1.0}\rule{0pt}{2.6ex}\textit{Notes:} Dates are as
+printed or as recorded in the source's metadata. Page numbers are those of the version read. What each work
+states, with page references, is in Table~\ref{tab:priorfull}; the version of each source read, its read status
+and its provenance are in Table~\ref{tab:provenance}.}\\
+\endlastfoot
+\tablerowsP{tab_prior_concise_rows}
+\end{longtable}}
+
+
+\noindent The remaining increments are narrow, and Table~\ref{tab:prior} is meant to show how
+narrow. In Part~(B) they are the at-most-one-count result with its exact failure set, the identity of
+that set's width with the published tranche value, and the dependence of both on the valuation
+convention. In Part~(A) they are the sign of the slope at every admissible count on the share counts (at
+each count the slope is the cross-holding effect of \citet{harfordjenterli2008} with the award shares
+counted), the live criterion and the local interval. We make no claim of priority. The search behind
+Table~\ref{tab:prior} is described in Appendix~\ref{app:disclosure}. It was not exhaustive.
+
+\section{Setting}\label{sec:setting}
+
+\paragraph{The award.}
+The 2025 award covers 423,743,904 restricted shares in twelve tranches of $s=35{,}311{,}992$, with
+market-capitalisation milestones from \$2.0 to \$8.5 trillion \citep{tesla2025award,tesladef14a2025}.\ev{E02}{\CF} In a change in control, ``the Operational Milestones shall be disregarded and the Market
+Capitalization shall equal the product of (a) the total number of outstanding Shares immediately
+prior to the effective time [\ldots] and (b) the greater of (i) the most recent closing price per
+Share [\ldots] and (ii) the per Share price (plus the per Share value of any other consideration)
+received by the Company's shareholders'' \citep[Section~IV]{tesla2025award}. A milestone achieved
+earlier ``is forever deemed achieved''; tranches not reached ``will be forfeited automatically''.\ev{E03}{\CF} On the 3,952,648,559 shares outstanding on 30~September~2026, unearned award shares included,
+the $k$-th milestone is met at $P_k=M_k/N_T$: \$\numPone\ for the first and \$\numPtwelve\ for the
+twelfth \citep{tesladef14a2026}.\ev{E04}{\Ded} If the award's own unearned shares were not counted as
+outstanding, the first would be \$566.75; whether they count is a contract question, and
+\citet[p.~13]{avciseyhun2026a} consider their inclusion plausible.\ev{E05}{\UQ} Shares that vest are reduced under the
+award's offset of $o=\$334.09$ per share, ``consistent with Participant being compensated only on
+Share appreciation after the Date of Grant'' \citep[Notice of Grant]{tesla2025award}. We assume
+that the offset applies at a change in control as well (Assumption~\ref{ass:common}(iii)). The
+agreement does not state how it would be applied then. Figures without it are a sensitivity.\ev{E06}{\UQ}
+
+\paragraph{The price test and its two limbs.}
+For a last close $c$ and a number $a$ of milestones achieved earlier, the count of tranches earned
+at a value received $x$ per Tesla share is
+\begin{equation}\label{eq:count}
+\nu(x;c,a)=\max\Bigl\{a,\ \#\{k: M_k\le N_T\max(c,x)\}\Bigr\}.
+\end{equation}
+The last close is a floor: a milestone it meets is met whatever is received. Earned tranches still
+require certification by the Administrator, the board or a committee of its disinterested
+directors \citep{tesla2025award}.\ev{E07}{\CF} The 11th and 12th tranches also require a framework for
+chief-executive succession approved by the Administrator \citep[Section~I]{tesla2025award}.\ev{E08}{\CF}
+Whether that condition survives a change in control is discussed in Section~\ref{sec:governance}.\ev{E09}{\UQ}
+
+\paragraph{No valuation rule for shares received.}
+The agreement tests ``the per Share value of any other consideration'' but gives no rule for valuing
+shares received. It leaves the assessment to the Administrator.\ev{E10}{\CF} With cash, or with parent
+shares of a fixed value, the value per share is a term the parties set. With a fixed exchange
+ratio, the parties set the ratio, and the value depends on when and how the parent's shares are
+valued. This note does not assume that value is set by market prices at closing. It treats the
+valuation rule as an explicit assumption: Section~\ref{sec:fixed} uses realised post-closing value,
+and Section~\ref{sec:conventions} shows the alternatives. TON618 is the earliest source we found to
+note that the award does not say when SpaceX's shares are valued \citep[p.~14]{ton6182026}.\ev{E11}{\Lit}
+
+\paragraph{The executive's positions.}
+Tesla's 3,528,904,655 shares other than the 2025 award ($\Nf$) consist of 3,242,475,882
+unconditional shares and the 286,428,773 restricted shares of his 2018 award. He holds
+$d_T=\numdT\%$ of them \citep{tesladef14a2026}. SpaceX has 12,260,001,229 fixed shares held outside
+Tesla, of which he holds $d_S=\numdS\%$. Counted as shares, his restricted SpaceX Class~B shares
+raise this to \numdSrs\%, and adding his options as shares gives \numdSopt\%
+\citep{spacex10q2026q3,spacex424b4}.\ev{E12}{\Ded} Tesla's holding of SpaceX is eliminated so that it is not
+counted twice.
+
+\paragraph{The premise that the award is unamended.}
+All results assume the award applies as written. The agreement can be amended only with Tesla's
+approval acting through disinterested directors \citep{tesla2025award}.\ev{E13}{\CF} Press reports
+published after the cutoff concern Tesla stock awards in a merger with SpaceX
+\citep{wallst2026,tikr2026}.\ev{E14}{\Press} This note does not report or rely on them. A reported
+statement is not an amendment. Section~\ref{sec:governance} says
+what changes if the award is amended or waived.
+
+\section{Claims and assumptions}\label{sec:model}
+
+Let the firms be worth $W_0$ in total to all claimants if they stay apart, and $W_1=W_0+G$ if they
+combine. Let $P$ be the value per Tesla share received, $N_T^{u}$ the unconditional Tesla shares,
+$V_T^{u}$ and $V_S^{f}$ the standalone values of Tesla's unconditional and SpaceX's fixed shares,
+$u_T$ his share of $N_T^{u}$, $o_T=1-u_T$ and $o_S=1-d_S$, and $C_{18}$, $C_{25}$, $C_S$ the values
+of the 2018 shares, the 2025 award and his SpaceX awards (superscripts $0$ before, $1$ after). The
+pre-tax gains are
+\begin{align}
+\text{outside holders of Tesla:}\quad & o_T\bigl(N_T^{u}P-V_T^{u}\bigr), \label{eq:g1}\\
+\text{outside holders of SpaceX:}\quad & o_S\bigl(W_1-N_T^{u}P-C_{18}^{1}-C_{25}^{1}-C_S^{1}-V_S^{f}\bigr), \label{eq:g2}\\
+\text{the executive:}\quad & u_T\bigl(N_T^{u}P-V_T^{u}\bigr)+d_S\bigl(W_1-N_T^{u}P-C_{18}^{1}-C_{25}^{1}-C_S^{1}-V_S^{f}\bigr)\notag\\
+ & +\bigl(C_{18}^{1}-C_{18}^{0}\bigr)+\bigl(C_{25}^{1}-C_{25}^{0}\bigr)+\bigl(C_S^{1}-C_S^{0}\bigr)+\Delta B,\label{eq:g3}
+\end{align}
+with $\Delta B$ any change in private benefits. \emph{These lines sum to $G+\Delta B$ for every $P$
+and every treatment of the awards. That is an accounting identity: it allocates a fixed total, and
+it says nothing about how $P$ is determined or whether any term is agreed.} In a change in control
+the 2018 shares vest, $C_{18}^{1}=N_{18}P$, and with $n$ tranches counted $C_{25}^{1}=ns(P-o)$.
+
+\begin{assumption}[Common to both parts]\label{ass:common}
+(i) The combination is a change in control under the 2025 award. (ii) The award is neither amended
+nor waived, and the tranches the price test gives are certified. (iii) The offset applies, paid in
+cash or by withholding shares at the value per share. Where stated, $o=0$ is used instead as a
+sensitivity. (iv) The unearned award shares count among the outstanding shares in the test, so the
+thresholds are $P_k=M_k/N_T$. (v) Values are pre-tax. Total surplus $G$, private benefits and the
+value of his SpaceX awards are held fixed. (vi) The offset is below the first threshold, $o<P_1$, so
+$o<P_k$ for every $k$. (vii) The award's condition on the 11th and 12th tranches, that a framework
+for chief-executive succession be approved \citep[Section~I]{tesla2025award}, is met by the change in
+control or does not apply in it, so that those tranches are earned on the price test like the others.
+\end{assumption}
+
+\begin{assumption}[Part A]\label{ass:A}
+$P$ is the realised value per Tesla share and is held as given, and the cost of the Tesla-side
+awards falls on SpaceX's fixed holders as in~\eqref{eq:g2}.
+\end{assumption}
+
+\begin{assumption}[Part B]\label{ass:B}
+(i) The consideration is $r$ parent shares for each Tesla share, including earned award shares. (ii)
+The market value $V$ of the combined company's share base, before any offset cash, does not depend
+on the count. (iii) The value received is the realised value per Tesla share after closing
+(convention~(i) of Section~\ref{sec:conventions}). (iv) The last close $c$ and earlier achievements
+$a$ are given.
+\end{assumption}
+
+\noindent Assumption~\ref{ass:common}(i) is a contract reading on which sources differ
+(Section~\ref{sec:governance}). Assumption~\ref{ass:common}(vii) concerns a question the agreement
+does not settle expressly. It matters only for the 11th and 12th thresholds, and
+Section~\ref{sec:governance} gives the alternative in which those two tranches cannot be earned.
+Assumption~\ref{ass:B}(iii) is a modelling choice the agreement does not make. None of the three is
+treated as verified because the results are conditional on it.
+
+\section{Live-threshold geometry}\label{sec:live}
+
+\begin{definition}[Eligible and live thresholds]\label{def:live}
+Let $k_e$ be the number of tranches that can be earned in the change in control: $k_e=12$ under
+Assumption~\ref{ass:common}(vii), and $k_e=10$ in the ten-tranche sensitivity of
+Section~\ref{sec:governance}. Threshold $k$ is \emph{eligible} if $k\le k_e$, and the count is
+$\min\{\nu(x;c,a),k_e\}$. Threshold $k$ is \emph{live} at $(c,a)$ if it is eligible, $P_k>c$ and
+$k>a$: its tranche can be earned, the last close does not meet it and it was not achieved earlier.
+Only a live threshold can be crossed by the value received. An eligible threshold that is not live
+is counted whatever $P$ is. A threshold that is not eligible is inoperative: never counted and never
+live. Because $P_k$ rises in $k$, the live thresholds form a block $\{k_0,\dots,k_e\}$, which is
+empty exactly when $c\ge P_{k_e}$ or $a\ge k_e$. With $k_e=12$ every threshold is eligible.
+\end{definition}
+
+\begin{proposition}[Slope]\label{prop:slope}
+Under Assumptions~\ref{ass:common} and~\ref{ass:A}, between thresholds, with $n$ tranches counted,
+the executive's wealth changes per dollar added to the value of the $\Nf$ Tesla shares other than
+the award by
+\begin{equation}\label{eq:slope}
+m_n=\underbrace{-(d_S-d_T)}_{\text{stake gap}}+\underbrace{(1-d_S)\,\frac{ns}{\Nf}}_{\text{award term}} .
+\end{equation}
+At $n=0$ this is the stake gap of \citet[eq.~(2b)]{harfordjenterli2008}. The award term is
+zero at $n=0$, positive for $n\ge1$ and rising in $n$. The slope is negative for every $n\le 12$ if
+and only if $n^{*}=(d_S-d_T)\Nf/\bigl((1-d_S)s\bigr)>12$. On the share counts $n^{*}=\numnstar$
+(\numnstarrs\ with the restricted SpaceX shares counted as shares, \numnstaropt\ with his options
+too), so the slope is negative at every admissible count. It would first be positive at
+$n=\lfloor n^{*}\rfloor+1$, which is 32 on the base count.
+\end{proposition}
+
+\noindent Equivalently, $m_n=(1+ns/\Nf)\bigl(\alpha_T(n)-d_S\bigr)$ with
+$\alpha_T(n)=(d_T\Nf+ns)/(\Nf+ns)$, his fraction of the Tesla shares on which $P$ is paid. At each
+count the slope is therefore, up to the factor $1+ns/\Nf$, the cross-holding derivative
+$\alpha_T-\alpha_B$ of \citet[eq.~(2b)]{harfordjenterli2008} with $\alpha_B=d_S$ and his earned
+award shares counted in $\alpha_T$. And $n^{*}$ is the count at which his cross-holding
+$\alpha_T(n)/d_S$ would reach 100\%, above which a holder gains from a transfer to the cross-held
+firm \citep[n.~8]{harfordjenterli2008}.\ev{E15}{\Lit\Ded}
+
+\noindent The slope runs from $\nummzero$ cents per dollar with no tranche to $\nummeleven$ cents
+with eleven and $\nummtwelve$ with twelve; those two counts require
+Assumption~\ref{ass:common}(vii). That a holder of both firms loses on a transfer to the side in
+which he holds the smaller fraction is known: it follows from \citet[eq.~(2b), p.~7, and n.~8,
+p.~16]{harfordjenterli2008}, and \citet[pp.~392--397]{matvosostrovsky2008} measure it for
+institutional holders. For this executive
+the sign had already been published: TON618 describes his economics as ``flat at market and negative at any
+premium'' \citep[p.~2]{ton6182026} and puts a dollar cost on a premium (p.~13), and BSIC gives that
+cost per premium point \citep[PDF p.~20]{bsic2026}. What~\eqref{eq:slope} adds is the
+application to the award: the earned tranches enter his Tesla stake and are paid for by SpaceX's
+fixed holders, and on the share counts the slope stays negative at every admissible count.\ev{E16}{\Lit\Ded}
+
+\begin{proposition}[Step]\label{prop:step}
+Under the same assumptions, if threshold $k$ is live, the executive's wealth is discontinuous at
+$P=P_k$ and rises there by
+\begin{equation}\label{eq:step}
+J_k=(1-d_S)\,s\,(P_k-o),
+\end{equation}
+which is positive because $d_S<1$ and $o<P_k$ (Assumption~\ref{ass:common}(vi)). If threshold $k$ is
+not live, there is no discontinuity at $P_k$.
+\end{proposition}
+
+\noindent The factor $s(P_k-o)$ is the net tranche value published by \citet[p.~10]{ton6182026}
+and, at other prices, by \citet[p.~3]{avciseyhun2026a}. The factor $1-d_S$ is there because, with
+$P$ given, the award is paid for out of what SpaceX's fixed holders keep, and he bears $d_S$ of
+it. \citet[p.~13]{ton6182026} made the same adjustment for forfeiture. $J_k$ is therefore an input. Table~\ref{tab:step} gives the
+stake, slope and interval at the first threshold under each treatment of his SpaceX awards. $J_k$ is a
+value of the model, not an estimate: the pre-tax change in his wealth as the value received crosses $P_k$,
+with $P$ given and the other terms and share counts held fixed (Assumptions~\ref{ass:common}
+and~\ref{ass:A}). It rests on contract readings that no lawyer has reviewed (Section~\ref{sec:governance}),
+and it is not a realised or expected gain, a payment or a prediction. The note reports it at the first
+threshold only (below Corollary~\ref{cor:interval}).
+
+\begin{corollary}[Crossing interval]\label{cor:interval}
+Let $k$ be live, suppose $m_{k-1}<0$, and let $\ell_k$ be the next live threshold below $P_k$ (or
+$0$ if there is none). Since $P_k$ rises in $k$, the live thresholds form a block
+$\{k_0,\dots,12\}$, so $\ell_k=P_{k-1}$ for $k>k_0$ and $\ell_{k_0}=0$. For $P\in[\ell_k,P_k)$,
+\[
+W(P_k)-W(P)=J_k-\Nf\,|m_{k-1}|\,(P_k-P),
+\]
+which is positive if and only if $P_k-P<w_k$, where $w_k=J_k/(\Nf|m_{k-1}|)$. If $w_k<P_k-\ell_k$,
+these $P$ form the interval $(P_k-w_k,P_k)$; if $w_k=P_k-\ell_k$, they form $(\ell_k,P_k)$, the
+difference being zero at $P=\ell_k$; if $w_k>P_k-\ell_k$, they are all of $[\ell_k,P_k)$. On the share
+counts $m_{k-1}<0$ for every $k$ (Proposition~\ref{prop:slope}), and the largest ratio
+$w_k/(P_k-P_{k-1})$, with $P_0=0$, is \numwgapmax\ over all thresholds, the three conventions for
+$d_S$ and the offset sensitivity. So the first case holds.
+\end{corollary}
+
+\begingroup\interlinepenalty=10000
+\noindent At the first threshold, with $d_S=\numdS\%$, $J_1=\$\numJone$ billion and $w_1=\$\numwone$ a share;
+without the offset (a sensitivity) they are \$\numJonenooff\ billion and \$\numwonenooff.
+Over the twelve thresholds (the last two under Assumption~\ref{ass:common}(vii)) $w_k$ runs
+from \$\numwone\ to \$\numwtwelve, or \numwsharemin\% to \numwsharemax\% of the threshold
+(\numwsharenooffmin\% to \numwsharenooffmax\% without the offset; Table~\ref{tab:thresholds}). Two
+limits matter. First, the corollary compares two \emph{realised} values on either side of a
+threshold. It describes a choice between terms only where the consideration is fixed in dollars.
+Under a fixed ratio nobody sets $P$ (Section~\ref{sec:fixed}). Second, \citet[PDF p.~20]{bsic2026}
+already made a global comparison: at a 30\% premium, with the first tranche vesting, he remains
+worse off than on standalone market values. Ours is local: it says how far below a live threshold the step still
+dominates.\ev{E17}{\Lit\Ded}
+\par\endgroup
+
+\begin{table}[tbp]
+\centering\small\setstretch{1.0}
+\begin{threeparttable}
+\caption{Thresholds, slope and interval}
+\label{tab:thresholds}
+\begin{tabular}{@{}r@{\hspace{14pt}}S[table-format=1.1]S[table-format=4.2]S[table-format=-2.2]S[table-format=2.2]S[table-format=1.2]S[table-format=3.2]@{}}
+\toprule
+{$k$} & {$M_k$} & {$P_k$} & {$m_{k-1}$} & {$w_k$} & {$w_k/P_k$} & {$w_k$, $o=0$}\\
+ & {(\$tn)} & {(\$)} & {(cents per \$)} & {(\$)} & {(\%)} & {(\$)}\\
+\midrule
+\tablerowsP{tab_thresholds_rows_pub}
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize\setstretch{1.0}
+\item \textit{Notes:} Assumptions~\ref{ass:common}--\ref{ass:A}; $d_S=\numdS\%$; each threshold live.
+\dag\ Rows 11 and 12 rest on Assumption~\ref{ass:common}(vii); if the
+succession condition survived and were not met, those thresholds would have no step and no interval
+(Section~\ref{sec:governance}). $m_{k-1}$ is the slope just below $P_k$, in cents per dollar. $w_k$ in \$ per
+share; the last column is without the offset. The dollar step is reported only at the first threshold (Section~\ref{sec:live}).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small\setstretch{1.0}
+\begin{threeparttable}
+\caption{Stake, slope and interval at the first threshold under three treatments of his SpaceX awards}
+\label{tab:step}
+\begin{tabularx}{\textwidth}{@{}LS[table-format=2.2]S[table-format=-2.2]S[table-format=2.2]S[table-format=2.2]@{}}
+\toprule
+Treatment & {$d_S$ (\%)} & {$m_0$ (cents)} & {$n^{*}$} & {$w_1$ (\$)}\\
+\midrule
+\tablerowsP{tab_step_rows_pub}
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]\footnotesize\setstretch{1.0}
+\item \textit{Notes:} Assumptions~\ref{ass:common}--\ref{ass:A}; the value received $P$ is given. The dollar step $J_1$ is not in the table; Section~\ref{sec:live}
+reports it for the treatments of the first and last rows. The fixed-ratio changes in wealth are not reported. $s(P_1-o)=\$\numbandwidth$ billion is TON618's ``\$6.1B''; $sP_1=\$\numbandwidthnooff$
+billion is the gross value.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Fixed-ratio feedback}\label{sec:fixed}
+
+Under Assumption~\ref{ass:B}, let $S_x$ be SpaceX's shares in the combined share base (12,260,001,229
+fixed shares, plus his 1,302,072,285 restricted shares where these are priced as shares). With $n$
+tranches counted, write
+\[
+A_n=V+nso,\qquad B_n=\frac{S_x}{r}+\Nf+ns,\qquad P(n)=\frac{A_n}{B_n}.
+\]
+$P(n)$ is the realised value per Tesla share: the parent's price $(V+nso)/(S_x+r(\Nf+ns))$ times
+$r$. If the offset is settled by withholding shares at the value per share, $P(n)$ is the same,
+provided $P(n)\ge o$. Below $o$ the shares withheld would exceed the shares vested, and only cash
+settlement is meaningful. If the offset does not apply, $A_n=V$. The count consistent with the price test is a fixed point of
+$f(n)=\nu(P(n);c,a)$.
+
+\begin{lemma}[Mediant]\label{lem:mediant}
+$P(n+1)=(A_n+so)/(B_n+s)$ is a mediant of $P(n)$ and $o$: $P(n+1)-o=\frac{B_n}{B_n+s}\bigl(P(n)-o\bigr)$.
+Hence $P(n+1)$ lies between $o$ and $P(n)$.
+\end{lemma}
+
+\begin{proposition}[At most one consistent count]\label{prop:unique}
+Under Assumptions~\ref{ass:common} and~\ref{ass:B}, $f$ is non-increasing in $n$, so at most one
+count $n\in\{0,\dots,12\}$ satisfies $f(n)=n$, whatever $c$ and $a$.
+\end{proposition}
+
+\begin{proposition}[Where no count is consistent]\label{prop:band}
+Under the same assumptions, no count is consistent if and only if $V$ lies in
+\[
+\mathcal{B}_k=\bigl[\,P_kB_{k-1}-(k-1)so,\ \ P_kB_k-kso\,\bigr)
+\]
+for some threshold $k$ that is live at $(c,a)$. Each $\mathcal{B}_k$ has width $s(P_k-o)$, whatever
+$r$ and $S_x$; the bands are disjoint and ordered in $k$. At a threshold that is not live there is
+no band. Without the offset the width is $sP_k$.
+\end{proposition}
+
+\noindent At the first threshold the width is \$\numbandwidth\ billion (\$\numbandwidthnooff\
+billion without the offset). The ratio is indexed by $\lambda=r\Nf/(S_x+r\Nf)=\Nf/B_0$, the fraction of the parent's shares, and so of $V$, that the holders of Tesla's $\Nf$ non-award shares receive when no tranche is counted. As $r$ runs over $(0,\infty)$, $\lambda$ runs over $(0,1)$, and $r=\lambda S_x/\bigl((1-\lambda)\Nf\bigr)$. At $\lambda=40\%$ the band runs from \$\numbandlo\ to \$\numbandhi\
+trillion, and one tranche is consistent from \$\numbandhi\ to \$\numonetranchehi\ trillion
+(Table~\ref{tab:bands}). The width is TON618's ``\$6.1B net of the offset''. We do not present it as
+a new number. What is new is reading it as the width of the set where the price test has no
+consistent count.\ev{E18}{\Ded}
+
+\begin{table}[tbp]
+\centering\small\setstretch{1.0}
+\begin{threeparttable}
+\caption{The first band at three ratios}
+\label{tab:bands}
+\begin{tabular}{@{}S[table-format=2.0]S[table-format=1.4]S[table-format=1.4]S[table-format=1.4]S[table-format=1.2]S[table-format=1.3]S[table-format=1.2]cc@{}}
+\toprule
+ & & & & & & & \multicolumn{2}{c}{Count at $V_{\text{lo}}$}\\
+\cmidrule(l){8-9}
+{$\lambda$} & {$r$} & {$V_{\text{lo}}$} & {$V_{\text{hi}}$} & {Width} & {Width$/V_{\text{lo}}$} & {Shortfall} & (i) & (ii)\\
+{(\%)} & & {(\$tn)} & {(\$tn)} & {(\$bn)} & {(\%)} & {(\$)} & & \\
+\midrule
+\tablerowsP{tab_bands_rows_pub}
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize\setstretch{1.0}
+\item \textit{Notes:} Assumptions~\ref{ass:common} and~\ref{ass:B}; offset applied;
+restricted SpaceX shares priced as shares, so that $S_x$ includes them; $\lambda=r\Nf/(S_x+r\Nf)$ (Section~\ref{sec:fixed}); $c=0$, $a=0$. $V_{\text{lo}}$ and $V_{\text{hi}}$ in \$
+trillion; width in \$ billion. The shortfall is $P_1-P(1)$ at $V_{\text{lo}}$, in \$ per Tesla
+share. The last two columns give the count at $V_{\text{lo}}$ under conventions~(i) and~(ii) of
+Section~\ref{sec:conventions}; for (ii) the parent price is the price before any tranche is issued, $P(0)/r$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small\setstretch{1.0}
+\begin{threeparttable}
+\caption{Valuation conventions for ``the per Share value of any other consideration'' under a fixed
+ratio}
+\label{tab:conventions}
+\begin{tabularx}{\textwidth}{@{}P{3.55cm}P{2.05cm}P{2.6cm}P{1.95cm}L@{}}
+\multicolumn{5}{@{}l}{\textit{Panel A. Conventions for valuing the shares received}}\\
+\addlinespace[2pt]
+\toprule
+Convention & Feedback & Consistent count & Band & What the model says\\
+\midrule
+(i) Realised post-closing value, $P(n)$ & Yes & At most one (Prop.~\ref{prop:unique}) & Yes, at each live threshold & Section~\ref{sec:fixed}\\
+\addlinespace[4pt]
+(ii) Parent price fixed before the count (pre-deal close, signing price): $rp_{\text{pre}}$ & No & Exactly one, $\nu(rp_{\text{pre}};c,a)$ & No & The realised value after closing can differ from the value tested (Proposition~\ref{prop:conv})\\
+\addlinespace[4pt]
+(iii) Average over a window ending before certification & No, if window prices are taken as given & Exactly one, as (ii) & No, as (ii) & If window prices anticipate the count, the feedback returns in expectations; the static model does not treat that case\\
+\addlinespace[4pt]
+(iv) Administrator determination by an unstated method & --- & --- & --- & Outside the model\\
+\bottomrule
+\end{tabularx}
+
+\vspace{12pt}
+\begin{tabularx}{\textwidth}{@{}P{5.6cm}P{3.6cm}P{1.45cm}L@{}}
+\multicolumn{4}{@{}l}{\textit{Panel B. Special threshold cases, under any convention}}\\
+\addlinespace[2pt]
+\toprule
+Threshold $k$ & Count & Band & What the model says\\
+\midrule
+Eligible threshold not live ($c\ge P_k$ or $k\le a$) & Threshold $k$ counted whatever the value & None at $k$ & No step and no interval at $k$ (Propositions~\ref{prop:step},~\ref{prop:band})\\
+\addlinespace[4pt]
+Threshold not eligible ($k>k_e$: $k=11,12$ in the ten-tranche sensitivity, Section~\ref{sec:governance}) & Threshold $k$ never counted; at most one consistent count, in $\{0,\dots,10\}$ & None at $k$ & No step and no interval at $k$\\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]\footnotesize\setstretch{1.0}
+\item \textit{Notes:} None is stated in the agreement. Panel~B applies under each convention of Panel~A.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begingroup\interlinepenalty=10000\postdisplaypenalty=10000
+\begin{lemma}[Mapping to Sundaresan and Wang, Section~I.A]\label{lem:sw}
+In \citet[Section~I.A, eqs.~(1)--(2)]{sundaresanwang2013} a bank with $n$ shares has contingent
+capital of par $\bar C$ that converts into $m$ shares at maturity. The share price is
+$S^u=(A-\bar B-\bar C)/n$ unconverted and $S^c=(A-\bar B)/(n+m)$ converted, and the trigger is on
+$nS$ against $K$. Map
+\[
+n\mapsto B_{k-1},\qquad m\mapsto s,\qquad K/n\mapsto P_k,\qquad \bar C\mapsto so,\qquad A-\bar B-\bar C\mapsto A_{k-1}.
+\]
+Then $S^u=P(k-1)$ and $S^c=P(k)$. Reverse the trigger, so that conversion happens when the price is
+\emph{at or above} the trigger and not below it. The combined values with no consistent state then
+form an interval of width $mK/n-\bar C=s(P_k-o)$, which is $\mathcal{B}_k$. The transfer direction is
+the same in both settings: at the trigger, conversion gives claimants more than they pay, $mK/n>\bar
+C$. In SW's own taxonomy, with a lower trigger, that direction gives two equilibria. With the
+reversed trigger it gives none. The width would be zero if and only if $o=P_k$, which
+Assumption~\ref{ass:common}(vi) excludes.
+\end{lemma}\par\endgroup
+
+\begingroup\interlinepenalty=10000
+\noindent Sundaresan and Wang state, for their lower trigger, that if $\bar C>(m/n)K$ ``there is no
+equilibrium stock price'' (printed p.~9). Their Theorem~1 on the dynamic model was shown to be in
+error by \citet{pennacchitchistyi2018}, and we do not cite it. Pennacchi and Tchistyi find, for
+finite maturity, that ``if $mK/n<\bar C$, then there is no equilibrium stock price'' (Theorem~1(ii),
+p.~7). In their dynamic model the correction overturns the multiplicity, not the non-existence. Lemma~\ref{lem:sw} uses
+only the static terminal-date restriction. We claim nothing about dynamics, about prices before
+closing, or about how markets would price an expected count.\ev{E19}{\Lit\Ded}
+\par\endgroup
+
+\paragraph{What the band does and does not mean.}
+The band is a property of a static model in which $V$ is fixed and the price test is applied to the
+value that $V$ implies. It does not mean that a transaction could not be completed. The
+Administrator certifies the count, the last close is observed before the effective time, and prices
+would respond to the expected count. How the Administrator would certify in such a band is not
+stated in the agreement.\ev{E20}{\UQ} The band is also small. At the first threshold it is
+\numshareVmin\%--\numshareVmax\% of the combined value over $\lambda=20$--60\%
+(Table~\ref{tab:bands}).
+
+\section{Valuation conventions}\label{sec:conventions}
+
+Because the agreement states no valuation rule, Table~\ref{tab:conventions} sets the conventions side
+by side. ``Feedback'' means that the value received depends on the count through the award's own
+share issuance.
+
+\begin{proposition}[Conventions]\label{prop:conv}
+(a) Under any convention in which the tested value does not depend on the count (conventions~(ii) and
+(iii) with window prices given), exactly one count is consistent with the price test. (b) Suppose
+$k$ is live, $V$ is at the lower edge of $\mathcal{B}_k$, and the tested parent price is the price
+before the $k$-th tranche is issued, $P(k-1)/r$ (which is $P(0)/r$ at $k=1$, as in
+Table~\ref{tab:bands}). Then convention~(ii) counts $k$ tranches. The realised value per
+share after closing is then $P(k)=P_k-s(P_k-o)/B_k$, below the threshold it was tested against.
+\end{proposition}
+
+\noindent At the first threshold the shortfall in (b) is \$\numshortmin\ to \$\numshortmax\ a share
+over $\lambda=20$--60\%. It is small for the same reason the band is small: one tranche is a small
+part of the share base. The timing convention matters far more. \citet[pp.~10, 14]{ton6182026}
+reports that the first-tranche line is met at about a 36\% premium if the test uses SpaceX's
+pre-deal price. If SpaceX's price absorbs the premium, about an 85\% premium is needed. Those are
+TON618's figures on its own basis. We do not recompute them. The two measures are on different
+bases, but a difference of about 49 percentage points in the premium required, set against a band
+of \numshareVmin\%--\numshareVmax\% of combined value, indicates that the timing convention matters far
+more than the feedback.\ev{E21}{\Lit\Ded} The sensitivity report in the replication files covers each
+convention, live and non-live thresholds, and the offset and share-count readings.
+
+\begingroup\interlinepenalty=10000
+\paragraph{An implication for contract design.}
+The award contains no rule for valuing shares received (Section~\ref{sec:setting}). The results point to
+three terms that would settle the question: the valuation date, meaning the date or window at which the
+shares received are valued; the valuation convention, meaning the price used, such as a closing price, an
+average over a window or a value fixed in the transaction agreement; and the treatment of the award's own
+issuance, meaning whether the value tested is computed with or without the shares the award itself issues
+in the change in control. Two related design principles proposed by \citet[Section~5, p.~21]{avciseyhun2026b}
+concern the milestones themselves: excluding shares issued as compensation from the share count that measures
+them, and not disregarding the operational milestones in a change in control; the three terms here concern
+instead how the shares received are valued. If the value tested does not depend on the count, exactly one count is consistent
+with the price test (Proposition~\ref{prop:conv}(a)), but the value realised after closing can differ from
+the value tested: under convention~(ii), at the lower edge of the first band, it is \$\numshortmin\ to
+\$\numshortmax\ a share below the threshold over $\lambda=20$--60\% (Proposition~\ref{prop:conv}(b)). If
+the value tested is the realised value after closing, at most one count is consistent
+(Proposition~\ref{prop:unique}), and on the bands of Proposition~\ref{prop:band} none is.\ev{E31}{\Ded} This is a property of the model, not legal advice. No
+lawyer has reviewed it, and it says nothing about how this agreement would be read or applied.
+\par\endgroup
+
+\section{Conditional governance material}\label{sec:governance}
+
+\paragraph{Classification.}
+Whether a combination is a change in control under the award depends on the transaction's mechanics
+and on a proviso to the definition's ownership limb. That proviso excludes cases in which Tesla's
+shareholders ``continue to retain immediately after the change in ownership, in substantially the
+same proportions [\ldots], direct or indirect beneficial ownership of fifty percent (50\%) or more of
+the total voting power'' \citep[Section~1.6]{tesla2025award}.\ev{E22}{\CF} The proviso can be read in at
+least three ways. On reading~A only voting power held in respect of Tesla shares counts as retained.
+On reading~B the executive's own holding in a parent also counts. On reading~C the voting power of
+Tesla's stock held by a parent is attributed to the parent's holders. We do not choose between them.\ev{E23}{\UQ} \citet[p.~14]{avciseyhun2026a}
+read the definition categorically: a SpaceX-led acquisition ``would on its face satisfy'' it and
+would fail the proportionality carve-out. The results here assume that a change in control occurs
+(Assumption~\ref{ass:common}(i)), which that reading would supply. This note does not establish it. Counsel's view would settle
+which reading governs. No lawyer has reviewed any of them.
+
+\paragraph{Amendment or waiver.}
+The results assume the award applies as written. The agreement can be amended with Tesla's approval
+acting through disinterested directors, and a combination negotiated by committees of such directors
+could settle the award as one of its terms.\ev{E24}{\CF\HS} If the award were amended so that no tranche
+could be earned in the combination, or if the executive waived it, then $n=0$ at every $P$.
+There would be no step and no interval, and the slope would be the stake gap $m_0$ throughout. Under
+a fixed ratio there would be no feedback, because $P(0)$ does not depend on a count, and no band.
+If the award were replaced by a new award in the combined company, its terms would determine the
+geometry, and nothing here applies to them. If the merger agreement fixed the count, the price test
+would no longer bind.\ev{E25}{\HS}
+
+\paragraph{The succession condition on the last two tranches.}
+Section~I of the agreement provides that ``Notwithstanding the foregoing, the 11th and 12th Tranches
+shall only be earned if Participant has also developed a framework for CEO succession approved by
+the Administrator in good faith'', and it dates the eligibility of those tranches to become Earned
+Shares at the later of the milestone date and the date of that approval.\ev{E26}{\CF} Section~IV applies
+``Notwithstanding Sections I, II and III above''. It disregards the Operational Milestones, replaces
+the measure of market capitalisation, refers for certification to the Market Capitalization
+Milestones, and forfeits tranches that do not become eligible to become Earned Shares as a result
+of the change in control. None of its sentences mentions the succession framework. Section~VI deems
+one route to satisfying the
+framework (continued service as an executive officer responsible for product development or
+operations after a new chief executive is appointed), states that it is not the only route, and has
+the Administrator assess the framework at the end of the performance period
+\citep[Sections~I, IV and VI]{tesla2025award}.\ev{E27}{\CF} The agreement does not say expressly whether the
+condition survives a change in control. It could be read as displaced by Section~IV, or as left in
+force because Section~IV overrides Section~I only as far as it provides; and the condition could
+have been met before a change in control. We do not choose between these readings, and no lawyer
+has reviewed the question.\ev{E28}{\UQ} The results above assume that
+the condition is met or does not apply (Assumption~\ref{ass:common}(vii)).
+
+If instead the condition survives and has not been met, tranches 11 and 12 cannot be earned:
+$k_e=10$ in Definition~\ref{def:live}, the count is $\min\{\nu,10\}$, and thresholds 11 and 12 are
+not eligible, so they are inoperative: never counted and never live. Above $P_{10}$ (\$\numPten) the slope stays at $m_{10}=\nummten$ cents per dollar, and there is
+no step, interval or band at $k=11,12$. Propositions~\ref{prop:slope}--\ref{prop:band} and
+Corollary~\ref{cor:interval} hold with 12 replaced by 10 in every index set
+(Appendix~\ref{app:proofs}): at most one count in $\{0,\dots,10\}$ is consistent, and none is
+consistent exactly on the bands of the live thresholds $k\le10$, which are unchanged. Rows 1--10 of
+Table~\ref{tab:thresholds} are unchanged. Over them $w_k$ runs from \$\numwone\ to \$\numwten, or
+\numwshareminten\% to \numwsharemaxten\% of the threshold (\numwsharenooffminten\% to
+\numwsharenooffmaxten\% without the offset), and the largest ratio in Corollary~\ref{cor:interval}
+is \numwgapmaxten. Every figure at the first threshold is unchanged.\ev{E29}{\HS\Ded}
+
+\paragraph{Relation to evidence on executives in acquisitions.}
+\citet{hartzellofekyermack2004} study the benefits that chief executives of acquired firms
+negotiate. In the May 2001 working paper we read, they leave aside the chief executive's gains on
+stock and options because ``these gains will exhibit a lock-step positive association with the
+premium paid to all shareholders'' (PDF p.~25).\ev{E30}{\Lit} That association does not hold for a holder
+on both sides of the transaction, and Proposition~\ref{prop:slope} gives its sign for the holder
+studied here.
+
+\section{Limitations and conclusion}\label{sec:conclusion}
+
+\paragraph{Limitations.}
+(1) Every result is conditional on Assumptions~\ref{ass:common}--\ref{ass:B}. Several of them are
+contract readings no lawyer has reviewed. The results for the 11th and 12th thresholds rest also on
+Assumption~\ref{ass:common}(vii), which the agreement does not settle expressly for a change in
+control; Section~\ref{sec:governance} gives the ten-tranche alternative. The band depends above all on Assumption~\ref{ass:B}(iii),
+the realised-value convention. If the shares received are valued before the count is fixed,
+exactly one count is consistent (Section~\ref{sec:conventions}). How the Administrator would value
+them is outside the model. (2) The model is static. $V$ is held fixed, and nothing
+is said about prices before closing, arbitrage, or how markets would price an expected count. A
+band is an inconsistency of this model, not a finding that a transaction could not be completed. (3)
+Values are pre-tax. Taxes on vesting and any limits under Sections~280G or~409A are not modelled.
+(4) Share counts are those reported for 30~September and 15~October~2026. (5) Some sources were not
+read: the published versions of Harford, Jenter and Li, of Hartzell, Ofek and Yermack, of Sundaresan
+and Wang and of Pennacchi and Tchistyi, and Kepler's methods file. Their read status is
+stated wherever they are cited. (6) Facts are as of 18~November~2026. Later material is identified
+as such (Appendix~\ref{app:disclosure}).
+
+\paragraph{Conclusion.}
+For an executive who holds a larger stake in the counterparty, a change-in-control market-cap award
+makes his pre-tax payoff a function of the price received that is not his ownership stakes alone.
+It falls between thresholds and steps up at live ones. Under a fixed exchange ratio measured at
+realised value, the award's own issuance feeds back into the value that tests it. The result is at
+most one consistent tranche count, and a small band at each live threshold where there is none. The
+band is Sundaresan and Wang's static restriction with the trigger reversed, and its width is the
+published net tranche value. A price test whose tested value does not depend on the count has exactly
+one consistent count; the award contains no such rule (Section~\ref{sec:setting}). Whether any of this matters for an actual transaction depends on terms
+not set, on readings not settled, and above all on how the agreement's silence about valuing shares
+would be resolved.
+
+\section*{Declarations}\label{sec:declarations}
+\addcontentsline{toc}{section}{Declarations}
+{\setlength{\parskip}{3pt}\noindent
+\textit{Author and affiliation.} \pmAuthor. \pmAffiliationContact\par\noindent
+\textit{Funding.} \pmFunding\par\noindent
+\textit{Conflicts of interest.} \pmConflicts\par\noindent
+\textit{Use of AI assistance.} See Appendix~\ref{app:disclosure}.\par\noindent
+\interlinepenalty=10000 \textit{Data and code availability.} \pmDataCode\par\nopagebreak\noindent
+\textit{Responsibility.} \pmResponsibility\par}
+
+\bibliographystyle{project_m_econ}
+\bibliography{project_m_publication}
+
+\appendix
+\section{Proofs}\label{app:proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:slope}]
+In a change in control, $C_{18}^{1}=N_{18}P$ and $C_{25}^{1}=ns(P-o)$. Substitute into~\eqref{eq:g3}
+and differentiate in $P$ with $n$, $W_1$, $C_S^{1}$, $V_T^{u}$, $V_S^{f}$ and $\Delta B$ fixed
+(Assumptions~\ref{ass:common}(v) and~\ref{ass:A}):
+\[
+\frac{\partial W}{\partial P}=u_TN_T^{u}-d_SN_T^{u}-d_SN_{18}-d_Sns+N_{18}+ns
+=(u_TN_T^{u}+N_{18})-d_S\Nf+(1-d_S)ns .
+\]
+With $d_T=(u_TN_T^{u}+N_{18})/\Nf$, dividing by $\Nf$ gives~\eqref{eq:slope}. The award term
+$(1-d_S)ns/\Nf$ is positive for $n\ge1$ and increasing in $n$, and $m_n<0$ if and only if
+$n<n^{*}$. Since $n\le12$, $m_n<0$ for all admissible $n$ if and only if $n^{*}>12$. The numerical
+values of $n^{*}$ follow from the share counts.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:step}]
+If $k$ is live, then by~\eqref{eq:count} $\nu(P;c,a)=k-1$ for $P$ just below $P_k$ and $\nu=k$ at
+$P_k$. Every term of~\eqref{eq:g3} is continuous in $P$ except $C_{25}^{1}$, which enters with
+coefficient $1-d_S$ and rises by $s(P_k-o)>0$ at $P_k$. If $k$ is not live, it is still eligible
+(Assumption~\ref{ass:common}(vii)), and $\nu\ge k$ on both sides of $P_k$: below $P_k$ only the $k$-th indicator in~\eqref{eq:count} changes, and $c\ge P_k$ or
+the floor $a\ge k$ absorbs it. So no term jumps there.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:interval}]
+Under Assumption~\ref{ass:common}(vii) every threshold is eligible, so a threshold $j$ is live if
+and only if $P_j>c$ and $j>a$; both conditions hold for all $j$ above
+some index because $P_j$ rises in $j$, so the live set is $\{k_0,\dots,12\}$. On $[\ell_k,P_k)$ the
+count is $k-1$. If a threshold between $\ell_k$ and $P_k$ were crossed, it would be live, against
+the definition of $\ell_k$. So $W$ is affine there with slope $\Nf m_{k-1}$ in $P$. Then
+$W(P_k)-W(P)=J_k+\Nf m_{k-1}(P_k-P)$, and with $m_{k-1}<0$ this is positive if and only if
+$P_k-P<w_k$; at $P=P_k-w_k$ the difference is $0$. If $w_k\le P_k-\ell_k$, the set of such $P$ in
+$[\ell_k,P_k)$ is $(P_k-w_k,P_k)$, which is $(\ell_k,P_k)$ at equality; otherwise it is the whole region. On the share counts $m_{k-1}<0$ because $k-1\le11<n^{*}$
+(Proposition~\ref{prop:slope}). Since $\ell_k\le P_{k-1}$ (with $P_0=0$), $w_k<P_k-P_{k-1}$
+suffices for the first case, and the share counts satisfy it with ratio at most \numwgapmax.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:mediant}]
+$P(n+1)-o=(A_n+so-oB_n-os)/(B_n+s)=(A_n-oB_n)/(B_n+s)=\frac{B_n}{B_n+s}(P(n)-o)$. The factor lies in
+$(0,1)$. With withholding at the value per share, the shares withheld at count $n$ are
+$nso/P(n)$, so $P(n)=V/(B_n-nso/P(n))$, which rearranges to $P(n)B_n-nso=V$, that is,
+$P(n)=(V+nso)/B_n$. The shares withheld do not exceed the $ns$ vested if and only if $P(n)\ge o$;
+below $o$ only cash settlement is meaningful. Without the offset the same algebra holds with
+$o=0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:unique}]
+If $P(n)\ge o$, Lemma~\ref{lem:mediant} gives $o\le P(n+1)\le P(n)$. If $P(n)<o$, then
+$P(n)<P(n+1)<o<P_1$ (Assumption~\ref{ass:common}(vi)), so neither value meets any milestone, and
+the count at both is $\nu(0;c,a)$.
+Since $\nu$ is non-decreasing in its argument, $f(n+1)\le f(n)$ in both cases. If $f(a')=a'$ and
+$f(b')=b'$ with $a'<b'$, then $b'=f(b')\le f(a')=a'$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:band}]
+Let $g(n)=f(n)-n$. By Proposition~\ref{prop:unique}, $g(n+1)\le g(n)-1$. Also $g(0)\ge0$ and
+$g(12)\le0$, because $f$ takes values in $\{0,\dots,12\}$. So no fixed point exists if and only if,
+for some $k\in\{1,\dots,12\}$, $g(k-1)>0>g(k)$, that is, $f(k-1)\ge k$ and $f(k)\le k-1$. If $k$ is not
+live, it is still eligible (Assumption~\ref{ass:common}(vii)), and $\nu(x;c,a)\ge k$ for every $x$, so $f(k)\ge k$ and this fails. If $k$ is live, $f(k-1)\ge k$ if
+and only if $P(k-1)\ge P_k$, which is $V\ge P_kB_{k-1}-(k-1)so$. And $f(k)\le k-1$ if and only if
+$P(k)<P_k$, which is $V<P_kB_k-kso$. The difference of the two bounds is
+$P_k(B_k-B_{k-1})-so=s(P_k-o)$, independent of $r$ and $S_x$. For disjointness, the upper edge of
+$\mathcal{B}_k$ is $P_kB_k-kso$ and the lower edge of $\mathcal{B}_{k+1}$ is $P_{k+1}B_k-kso$, which
+is larger because $P_{k+1}>P_k$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:sw}]
+Under the map, $S^u=A_{k-1}/B_{k-1}=P(k-1)$ and $S^c=(A_{k-1}+so)/(B_{k-1}+s)=P(k)$. With a lower
+trigger, as in SW, the claim is unconverted if $nS^u>K$, which is $A>\bar B+K+\bar C$, and converts
+if $nS^c\le K$, which is $A\le\bar B+K+mK/n$. Neither condition holds on
+$(\bar B+K+mK/n,\bar B+K+\bar C]$ when $\bar C>mK/n$, and both hold on
+$(\bar B+K+\bar C,\bar B+K+mK/n]$ when $\bar C<mK/n$. With the trigger reversed (unconverted if
+$nS^u<K$, converted if $nS^c\ge K$), neither holds on $[\bar B+K+\bar C,\bar B+K+mK/n)$ when
+$mK/n>\bar C$, and both hold on $[\bar B+K+mK/n,\bar B+K+\bar C)$ when $mK/n<\bar C$. So the reversal
+swaps the two cases. Here $mK/n=sP_k>so=\bar C$ because $o<P_k$, so the reversed case is
+non-existence, on an interval of width $s(P_k-o)$. In terms of $A_{k-1}=V+(k-1)so$ this is
+$\mathcal{B}_k$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:conv}]
+(a) If the tested value $x$ does not depend on $n$, $f(n)=\nu(x;c,a)$ is constant, and its value is
+the only fixed point. (b) At $V=P_kB_{k-1}-(k-1)so$, $P(k-1)=P_k$, so $\nu(P_k;c,a)=k$ when $k$ is
+live. By Lemma~\ref{lem:mediant}, $P(k)-o=\frac{B_{k-1}}{B_k}(P_k-o)$, so
+$P_k-P(k)=(P_k-o)(1-B_{k-1}/B_k)=s(P_k-o)/B_k$.
+\end{proof}
+
+\begin{proof}[Proof for the ten-tranche sensitivity (Section~\ref{sec:governance})]
+If tranches 11 and 12 cannot be earned, $k_e=10$ in Definition~\ref{def:live}: thresholds 11 and 12
+are not eligible, and the count is $\nu_{10}=\min\{\nu,10\}$, which is
+non-decreasing in its argument because $\nu$ is, and the count map is $f_{10}(n)=\min\{f(n),10\}$
+for $n\in\{0,\dots,10\}$. Slope: only counts $n\le10$ occur, and $m_n<0$ for them by
+Proposition~\ref{prop:slope}. For $P\ge P_{10}$ the count is 10, so the slope there is $m_{10}$.
+Step: if $k\le10$ is live, $\nu=k-1$ just below $P_k$ and $\nu=k$ at $P_k$, so $\nu_{10}=\nu$ there
+and Proposition~\ref{prop:step} applies unchanged. If $k\in\{11,12\}$, then $\nu\ge10$ on a
+neighbourhood of $P_k$ because $P_{10}<P_{11}<P_{12}$, so $\nu_{10}=10$ on both sides and no term
+jumps. Interval: by Definition~\ref{def:live} the live thresholds form the block $\{k_0,\dots,10\}$,
+which is empty if $c\ge P_{10}$ or $a\ge10$; then there is no interval. Otherwise the proof of
+Corollary~\ref{cor:interval} applies to each live $k$, with $k-1\le9<n^{*}$. Uniqueness: $f_{10}$ is
+non-increasing because $f$ is, so the proof of Proposition~\ref{prop:unique} applies on
+$\{0,\dots,10\}$. Bands: let $g_{10}(n)=f_{10}(n)-n$. Then $g_{10}(n+1)\le g_{10}(n)-1$,
+$g_{10}(0)\ge0$ and $g_{10}(10)\le0$, so no fixed point exists if and only if, for some
+$k\in\{1,\dots,10\}$, $f_{10}(k-1)\ge k$ and $f_{10}(k)\le k-1$. For such $k$, $f_{10}(k-1)\ge k$ if
+and only if $f(k-1)\ge k$, because $k\le10$, and $f_{10}(k)\le k-1$ if and only if $f(k)\le k-1$,
+because $k-1<10$. These are the conditions in the proof of Proposition~\ref{prop:band}, so the set
+with no consistent count is the union of $\mathcal{B}_k$ over the live $k$, all of which are at most 10.
+If no threshold is live, the count is 10 at every value, and 10 is the only consistent count.
+\end{proof}
+
+\paragraph{Verification.}
+Each statement is checked in the replication files three ways: symbolically (sympy), by brute force
+over more than 50,000 combinations of ratio, value, last close, earlier achievement, offset
+settlement and treatment of restricted shares, including non-live thresholds and the ten-tranche sensitivity, and by an
+independent script that shares no code with the model. That script also re-derives from holdings the incidence
+figures, which this note does not report.
+
+\Needspace{0.42\textheight}% keep the heading, caption and table together
+\section{Inputs}\label{app:inputs}
+\begin{center}\small\setstretch{1.0}
+\begin{minipage}{\textwidth}
+\captionof{table}{Inputs}\label{tab:inputs}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\hangindent=2em\hangafter=1}Xr@{\hspace{12pt}}P{3.9cm}@{}}
+\toprule
+Quantity & Value & Source\\
+\midrule
+Tesla shares outstanding, 30 Sept 2026 & 3,952,648,559 & \citet{tesladef14a2026}\\
+\hspace{1em}of which 2025 award (12 tranches of 35,311,992) & 423,743,904 & \citet{tesla2025award}\\
+\hspace{1em}of which held by his trust & 413,152,109 & \citet{tesladef14a2026}\\
+\hspace{1em}of which 2018 restricted shares & 286,428,773 & \citet{tesladef14a2026}\\
+Offset per vested share & \$334.09 & \citet{tesla2025award}\\
+Milestones & \$2.0--6.5tn by 0.5, then 7.5, 8.5 & \citet{tesla2025award}\\
+SpaceX Class A / Class B shares, 15 Oct 2026 & 8,246,541,218 / 5,334,522,491 & \citet{spacex10q2026q3}\\
+SpaceX Class A held by Tesla & 18,990,195 & \citet{spacex10q2026q3}\\
+His SpaceX Class A / Class B (of which restricted) & \makecell[tr]{849,494,440 / 5,219,053,075\\(1,302,072,285)} & \citet{spacex424b4}\\
+His SpaceX options & 350,000,000 & \citet{spacex424b4}\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+\noindent The note uses no company data other than these inputs.
+
+\section{Sources, information cutoff and AI assistance}\label{app:disclosure}
+
+\paragraph{Information cutoff and later material.}
+Facts about the companies and the award are as of 18~November~2026, a cutoff set retrospectively. The
+following came later and are identified wherever used. BSIC's report has a PDF creation date of 22~November~2026. The press
+reports cited in Section~\ref{sec:setting} are dated 19 and 21~November. The Pennacchi--Tchistyi
+manuscript, the Bocconi report, the press items and the Crossref records were retrieved on
+4~December~2026. The Avci--Seyhun PDFs were obtained before this note was drafted. The Matvos--Ostrovsky
+journal article, the Harford--Jenter--Li manuscript of August 2008 and Mamlyuk's PDF of 28~October
+2026 were read on 4~December~2026; all three predate the cutoff. No fact
+about transaction terms is used. As of the information cutoff, 18~November~2026, no transaction terms were
+known to us, and we make no claim that a transaction had been agreed by that date. A dated filing check is kept with the research record.
+
+\paragraph{Search.}
+Literature was located by keyword searches of the web and of Crossref, and from the sources' own
+references, in the project's novelty reviews and while this note was drafted, up to 4~December~2026. SSRN's site was behind bot protection, which we did not
+try to bypass. Its records were identified through Crossref, and the PDFs were obtained
+separately (Table~\ref{tab:provenance}). The search was not exhaustive.
+
+{\interlinepenalty=10000
+\paragraph{Use of AI assistance.}
+The author defined the research question and scope, directed the research through written instructions, evaluated
+its outputs, and made the scientific, methodological and editorial decisions. The author takes responsibility for
+the final manuscript.
+
+Claude (Anthropic) was used under the author's direction for source examination, manuscript drafting, code
+development, calculations and testing. Claude and ChatGPT (OpenAI) also provided AI-assisted critical reviews. No
+other AI system was used. These reviews do not constitute human peer review, and no lawyer or tax adviser has
+reviewed the contractual interpretations.
+
+On 8~December~2026, the author checked the items listed in the project's source-verification register (the
+quotations; the figures and statements attributed to sources; the share counts and award terms used as inputs; the
+dates and read status of the prior work; and the post-cutoff note at the end of this appendix, with its two filing
+records) and identified no discrepancies requiring correction. This was the author's own check, not peer or legal
+review; the attestation is kept with the research record.
+\par}
+
+\paragraph{Scope.}
+Apart from the step $J_1$ at the first threshold, reported in Section~\ref{sec:live} as a conditional value of the
+model, this note does not report the dollar amounts of the executive's own gains and losses (the step at the other
+thresholds, the change in his wealth per \$100 per share and the fixed-ratio incidence figures), the dollar figures
+that TON618 and BSIC give for him other than TON618's net tranche value, which is quoted with its source, or the content of the press reports of his statement of 18~November, and it
+states the offset at a change in control as an assumption only. The first group is left out by a choice of scope:
+beyond $J_1$, the note prints no dollar amount of a named person's own gains and losses while the contract readings
+they rest on have not been reviewed by a lawyer. Where a result uses one of these amounts, the note reports what
+follows from it in other units: the step gives the interval $w_k$, in dollars per share (Section~\ref{sec:live}).
+They are not withheld from the record: the replication files compute the change in his wealth per \$100 per share
+and the fixed-ratio incidence figures, in the paper's generated number and table files. The other dollar figures of TON618 and
+BSIC and the content of the press reports are left out for the same reason: they are statements about a named
+person. Omitting material here does not mean it is wrong. The cross-holding form of the
+slope is credited to Harford, Jenter and Li and to Matvos and Ostrovsky (Section~\ref{sec:live}) and is not claimed
+as an increment.
+
+\paragraph{Replication.}
+The replication files contain the code that computes every number in this note, the tests and independent checks
+described in Appendix~\ref{app:proofs}, the sensitivity report cited in Section~\ref{sec:conventions} and the
+source of this paper. The Declarations state where they are available.
+
+\ifpostcutoffnote
+\par\medskip\noindent\phantomsection\label{par:postcutoff}%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small\setstretch{1.1}%
+\textbf{Post-cutoff editorial note, 7~December~2026.} \textit{Outside the information set of the analysis.}\par\smallskip
+After the information cutoff, on 7~December~2026, Tesla, Inc.\ and Space Exploration Technologies Corp.\ each
+filed a current report on Form 8-K under Item~8.01 \citep{tesla8k20261207,spacex8k20261207}. Tesla reported that the special committees of the two companies ``have been negotiating
+the terms of a potential business combination but have been unable to reach agreement on the terms, including
+among other things, with respect to valuation'', that the companies ``have terminated discussions regarding a
+potential business combination'', and that its special committee has been dissolved. SpaceX reported that ``the
+parties were unable to reach agreement on price and other terms'', that its special committee has determined to
+discontinue its evaluation of a potential combination with Tesla, and that its board has dissolved that committee.
+Neither filing mentions the 2025 award. The analysis is as of 18~November~2026, does not use these filings and is
+unchanged. It made no prediction about whether a combination would be agreed and does not claim to have
+anticipated this outcome, and the filings' references to valuation and price are not treated as evidence for or
+against the mechanisms analysed here.}}
+\fi
+
+\section{Prior work and source versions}\label{app:sources}
+
+Table~\ref{tab:priorfull} gives in full, for each work in Table~\ref{tab:prior}, what it states as relevant here
+and its relation to this note. Table~\ref{tab:provenance} records, for every reference, the version relied on,
+its read status and its provenance, as recorded in the project's source register on 6~December~2026 (on
+7~December~2026 for the two filings cited in the post-cutoff note, and on 8~December~2026 for the author's checks); the reference list gives a shortened form of
+the same information. ``Read'' means read by the AI drafting assistant at the stated source, in the stated
+version.
+
+{\footnotesize\setstretch{1.05}
+\begin{longtable}{@{}P{3.25cm}P{6.75cm}P{4.6cm}@{}}
+\caption{Prior work in full}\label{tab:priorfull}\\
+\toprule
+Work, date and read status & What it states, as relevant here & Relation to this note\\
+\midrule\endfirsthead
+\multicolumn{3}{@{}l}{\small\itshape Table~\ref{tab:priorfull}, continued}\\
+\toprule
+Work, date and read status & What it states, as relevant here & Relation to this note\\
+\midrule\endhead
+\midrule\multicolumn{3}{r@{}}{\footnotesize\itshape Continued on the next page}\\\endfoot
+\bottomrule\endlastfoot
+\tablerowsP{tab_prior_full_rows}
+\end{longtable}}
+
+{\footnotesize\setstretch{1.05}
+\begin{longtable}{@{}P{3.25cm}P{1.65cm}P{9.7cm}@{}}
+\caption{Source versions, read status and provenance}\label{tab:provenance}\\
+\toprule
+Reference & Entry type & Version, read status and provenance, as recorded in the source register\\
+\midrule\endfirsthead
+\multicolumn{3}{@{}l}{\small\itshape Table~\ref{tab:provenance}, continued}\\
+\toprule
+Reference & Entry type & Version, read status and provenance\\
+\midrule\endhead
+\midrule\multicolumn{3}{r@{}}{\footnotesize\itshape Continued on the next page}\\\endfoot
+\bottomrule\endlastfoot
+\tablerowsP{provenance_rows}
+\end{longtable}}
+
+\section{Evidence classification of claims}\label{app:evidence}
+
+The evidence classification of the claims is listed here rather than in the running text. Each row of
+Table~\ref{tab:evidence} gives the claim's number, its section and page (both linked to the place of the claim),
+its category and the opening words of the sentence the tag follows. The categories are contractual fact (CF),
+deduction (D), hypothetical scenario (HS), unresolved question (UQ), literature (Lit) and press report (Press); a
+claim may carry two. The replication files give the same map with the full text each tag follows
+(\texttt{EVIDENCE\_TAG\_MAP.tsv}).
+
+{\footnotesize\setstretch{1.05}
+\begin{longtable}{@{}l@{\hspace{8pt}}c@{\hspace{8pt}}c@{\hspace{8pt}}l@{\hspace{10pt}}P{9.5cm}@{}}
+\caption{Evidence classification of tagged claims}\label{tab:evidence}\\
+\toprule
+No. & Section & Page & Category & Claim (opening words of the sentence the tag follows)\\
+\midrule\endfirsthead
+\multicolumn{5}{@{}l}{\small\itshape Table~\ref{tab:evidence}, continued}\\
+\toprule
+No. & Section & Page & Category & Claim\\
+\midrule\endhead
+\midrule\multicolumn{5}{r@{}}{\footnotesize\itshape Continued on the next page}\\\endfoot
+\bottomrule\endlastfoot
+\tablerowsP{evidence_rows}
+\end{longtable}}
+
+\end{document}

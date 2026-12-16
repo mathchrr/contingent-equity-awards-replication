@@ -1,0 +1,25 @@
+=== sym_check.py ===
+sum identity - (G+dB): 0
+slope - m_n: 0
+m_n at n=nstar: 0
+J_k - (1-dS)s(Pk-o): 0
+root of expr at Pk-P = w: 0
+parent-price form: 0
+mediant identity: 0
+withholding solutions: [0]
+band width - s(Pk-o): 0
+P(k-1) at lo - Pk: 0
+P(k) at hi - Pk: 0
+lo_{k+1} - hi_k: -(P_k - P_k1)*(N_f*r + S_x + k*r*s)/r
+Pk - P(k) at lo - s(Pk-o)/B_k: 0
+S^u map: 0  S^c map: 0
+mK/n - Cbar mapped: 0
+SW reversed-none lower - band lo: 0 ; upper - band hi: 0
+=== partA_sw.py ===
+Part A violations: {'step_live': 0, 'step_nonlive': 0, 'cor_formula': 0, 'count_const': 0, 'cor_iff': 0} ; cases with m_{k-1}>=0 (corollary formula with |m| invalid): 27530
+SW interval/endpoint violations: 0
+=== brute.py ===
+Part B trials (V values): 394164
+violations: {'nonincr': 0, 'multi': 0, 'band_iff': 0, 'disjoint': 0, 'width': 0, 'conv_b': 0, 'conv_b_short': 0, 'withhold': 0, 'contig': 0}
+o>=P1 cases: 26640 with >1 fixed point: 10 example (130.0, 226.0, [0, 1])
+consistent counts n>=1 with P(n)<o (withheld shares exceed vested): 2605
